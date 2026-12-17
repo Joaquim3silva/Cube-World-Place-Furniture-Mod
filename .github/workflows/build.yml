@@ -11,12 +11,14 @@ jobs:
         with:
           repository: coremaze/CWSDK
           path: CWSDK
-      - name: Configurar compilador Windows
+      - name: Configurar Clang e CMake
         uses: ilammy/msvc-dev-cmd@v1
+      - name: Gerar projeto CMake com Clang
+        run: cmake -B build -T ClangCL -A x64
       - name: Compilar DLL
-        run: cl /std:c++17 /LD /EHsc main.cpp /I. /Fe:PlaceFurnitureMod.dll
+        run: cmake --build build --config Release
       - name: Disponibilizar DLL para download
         uses: actions/upload-artifact@v4
         with:
           name: PlaceFurnitureMod
-          path: PlaceFurnitureMod.dll
+          path: build/Release/PlaceFurnitureMod.dll
