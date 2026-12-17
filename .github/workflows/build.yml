@@ -3,7 +3,7 @@ on: [push]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - name: Baixar CWSDK no servidor
@@ -11,10 +11,10 @@ jobs:
         with:
           repository: coremaze/CWSDK
           path: CWSDK
-      - name: Instalar compilador Windows
-        run: sudo apt update && sudo apt install -y g++-mingw-w64-x86-64
+      - name: Configurar compilador Windows
+        uses: ilammy/msvc-dev-cmd@v1
       - name: Compilar DLL
-        run: x86_64-w64-mingw32-g++ -std=c++17 -shared -o PlaceFurnitureMod.dll main.cpp -I. -static-libgcc -static-libstdc++
+        run: cl /std:c++17 /LD /EHsc main.cpp /I. /Fe:PlaceFurnitureMod.dll
       - name: Disponibilizar DLL para download
         uses: actions/upload-artifact@v4
         with:
